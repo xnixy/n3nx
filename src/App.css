@@ -1,0 +1,226 @@
+.app-center {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.logo-wrap {
+    position: relative;
+    pointer-events: auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.02em;
+    font-family: var(--display);
+    font-size: clamp(4rem, 18vw, 11rem);
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    user-select: none;
+    position: relative;
+}
+
+.logo-letter {
+    display: inline-block;
+    color: var(--accent);
+    text-shadow:
+        0 0 20px var(--accent-glow),
+        0 0 60px rgba(0, 240, 255, 0.2);
+}
+
+.logo-three {
+    position: relative;
+    cursor: pointer;
+    background: linear-gradient(
+        135deg,
+        var(--accent) 0%,
+        #7df9ff 40%,
+        #b388ff 70%,
+        var(--accent) 100%
+    );
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 4s ease-in-out infinite;
+}
+
+.logo-three::after {
+    content: "";
+    position: absolute;
+    inset: -8px -4px;
+    border-radius: 4px;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 240, 255, 0.15),
+        transparent 70%
+    );
+    animation: breathe 3s ease-in-out infinite;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes shimmer {
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes breathe {
+    0%,
+    100% {
+        opacity: 0.4;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+.logo-glitch .logo-letter {
+    animation: letter-glitch 0.15s steps(2) 8;
+}
+
+@keyframes letter-glitch {
+    0% {
+        transform: translate(0);
+        text-shadow:
+            2px 0 #ff00aa,
+            -2px 0 var(--accent);
+    }
+    50% {
+        transform: translate(-3px, 1px);
+        text-shadow:
+            -2px 0 #ff00aa,
+            2px 0 var(--accent);
+    }
+    100% {
+        transform: translate(2px, -1px);
+        text-shadow:
+            1px 0 #ff00aa,
+            -1px 0 var(--accent);
+    }
+}
+
+.hologram-sweep {
+    pointer-events: none;
+    position: absolute;
+    left: -20%;
+    right: -20%;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 240, 255, 0.1),
+        rgba(0, 240, 255, 0.8),
+        rgba(0, 240, 255, 0.1),
+        transparent
+    );
+    box-shadow: 0 0 30px var(--accent-glow);
+    opacity: 0.7;
+}
+
+.boot-cursor {
+    animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.boot-glitch {
+    animation: boot-text-glitch 0.12s steps(3) 4;
+}
+
+@keyframes boot-text-glitch {
+    0% {
+        transform: translate(0);
+        opacity: 1;
+    }
+    33% {
+        transform: translate(4px, 0) skewX(-5deg);
+        opacity: 0.7;
+    }
+    66% {
+        transform: translate(-3px, 0);
+        opacity: 1;
+    }
+}
+
+.status-line {
+    margin-top: 2.5rem;
+    font-family: var(--mono);
+    font-size: clamp(0.65rem, 2vw, 0.8rem);
+    letter-spacing: 0.14em;
+    text-transform: lowercase;
+    color: var(--text-dim);
+    min-height: 1.4em;
+    pointer-events: none;
+}
+
+.future-clock {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 20;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    pointer-events: none;
+}
+
+.arrival-flash {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: radial-gradient(
+        circle at center,
+        rgba(0, 240, 255, 0.25),
+        transparent 60%
+    );
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .future-clock {
+        top: 12px;
+        right: 12px;
+        font-size: 8px;
+    }
+
+    .status-line {
+        margin-top: 1.5rem;
+        padding: 0 1rem;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logo-three {
+        animation: none;
+    }
+
+    .logo-three::after {
+        animation: none;
+    }
+
+    .logo-glitch .logo-letter {
+        animation: none;
+    }
+}
